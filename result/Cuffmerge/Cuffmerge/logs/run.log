@@ -1,0 +1,7 @@
+/home/software/cufflinks-2.2.1.Linux_x86_64/cuffmerge -g /workspace/data/athal_genes.gtf -p 8 -o /workspace/result/Cuffmerge/Cuffmerge /workspace/commands/GTFs.txt
+gtf_to_sam -F /workspace/result/cufflinks/Day8/transcripts.gtf /workspace/result/Cuffmerge/Cuffmerge/tmp/gtf2sam_fileo6zPar
+gtf_to_sam -F /workspace/result/cufflinks/Day16/transcripts.gtf /workspace/result/Cuffmerge/Cuffmerge/tmp/gtf2sam_filevUenoA
+sort -k 3,3 -k 4,4n --temporary-directory=/workspace/result/Cuffmerge/Cuffmerge/tmp/ /workspace/result/Cuffmerge/Cuffmerge/tmp/gtf2sam_fileo6zPar /workspace/result/Cuffmerge/Cuffmerge/tmp/gtf2sam_filevUenoA > /workspace/result/Cuffmerge/Cuffmerge/tmp/mergeSam_filevfvPEJ
+cufflinks -o /workspace/result/Cuffmerge/Cuffmerge/ -F 0.05 -g /workspace/data/athal_genes.gtf -q --overhang-tolerance 200 --library-type=transfrags -A 0.0 --min-frags-per-transfrag 0 --no-5-extend -p 8 /workspace/result/Cuffmerge/Cuffmerge/tmp/mergeSam_filevfvPEJ
+cuffcompare -o tmp_meta_asm -C -G  -r /workspace/data/athal_genes.gtf  /workspace/result/Cuffmerge/Cuffmerge//transcripts.gtf
+cuffcompare -o tmp_meta_asm -C -G  -r /workspace/data/athal_genes.gtf  /workspace/result/Cuffmerge/Cuffmerge//merged.gtf

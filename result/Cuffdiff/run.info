@@ -1,0 +1,5 @@
+param	value
+cmd_line	cuffdiff -o /workspace/result//Cuffdiff -p 10 /workspace/result//Cuffmerge/merged.gtf /workspace/result/tophat/tophat//Day8/accepted_hits.bam /workspace/result/tophat/tophat//Day16/accepted_hits.bam 
+version	2.2.1
+SVN_revision	4237
+boost_version	104700
